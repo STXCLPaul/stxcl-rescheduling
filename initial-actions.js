@@ -43,7 +43,7 @@ async function lookup(){const serial=++lookupSerial;clearExistingRequestNotice()
  if(result?.requestType!==INITIAL_KIND)throw Error('Initial Scheduling is not available. Contact STXCL.');
  gameData=result;renderGame($('gameDetails'),gameData);
  if(gameData.existingRequest){renderExistingRequestNotice(gameData);updateConflictActions('initial');return;}
- const d=toIso(gameData.date);$('date').min='2027-01-01';$('date').max='2027-07-31';
+ const d=toIso(gameData.date);$('date').removeAttribute('min');$('date').removeAttribute('max');
  const initialDate=d;
  await setProposal('',{date:initialDate,time:gameData.time,complex:gameData.complex,field:gameData.field});if(serial!==lookupSerial)return;await checkConflicts('initial');}
  catch(e){if(serial!==lookupSerial)return;gameData=null;clearExistingRequestNotice();$('gameDetails').classList.add('hidden');error(e.message);}}
@@ -61,7 +61,7 @@ async function submitInitial(){clearStatus();if(!gameData){error('Look up the ga
  catch(e){error(e.message);}}
 async function loadReview(){try{reviewData=await call('getReview',RID,TOKEN);if(reviewData?.requestType!==INITIAL_KIND){reviewData=null;throw Error('This is not an Initial Scheduling agreement. Use the original secure link.');}$('reviewMeta').textContent='Request '+reviewData.id+' | '+reviewData.status+' | You are reviewing as '+reviewData.actorEmail;
  renderGame($('reviewGame'),reviewData.game);
- $('reviewDate').min='2027-01-01';$('reviewDate').max='2027-07-31';
+ $('reviewDate').removeAttribute('min');$('reviewDate').removeAttribute('max');
  if(reviewData.amendmentOnly===true){
    $('reviewApproveBtn').classList.add('hidden');$('reviewRejectBtn').classList.add('hidden');
    $('reviewMeta').append(document.createTextNode(' | You may propose revised terms only; the other club must approve them.'));

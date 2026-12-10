@@ -13,7 +13,7 @@ function conflictGame(prefix){return prefix==='review'?reviewData?.game:gameData
 function conflictDate(prefix){return $(prefix==='review'?'reviewDate':'date').value;}
 function deadlineDateInvalid(prefix){
  const date=conflictDate(prefix);
- return !!(date && (date<'2027-01-01'||date>'2027-07-31'));
+ return !!(date && !/^\d{4}-\d{2}-\d{2}$/.test(date));
 }
 function conflictCheckReady(prefix){
  if(prefix==='initial'&&gameData?.existingRequest)return false;
@@ -81,7 +81,7 @@ async function checkConflicts(prefix,quiet=false){
  if(deadlineDateInvalid(prefix)){
    resetConflict(prefix);
    const result={status:'BLOCK',type:'CALENDAR',
-       reason:'Select a date between January 1 and July 31, 2027.'};
+       reason:'Select a valid date permitted by the STXCL competition calendar.'};
    conflictState[prefix]={gameNumber:String(game.gameNumber),date,result};
    renderConflict(prefix,result);
    updateConflictActions(prefix);
