@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html><head><meta name="referrer" content="no-referrer"><meta charset="utf-8">
+<link rel="stylesheet" href="style.css?v=3"></head>
+<body><header><h1>STXCL Initial Scheduling Request</h1><p>Club-to-club initial scheduling agreement portal • Submission does not change the game schedule</p></header>
+<div id="busy">Processing…</div><main>
+<div class="panel"><strong>INITIAL SCHEDULING ONLY.</strong> Complete eligible Spring Pre-ECNL Boys games. Keep the assigned date or propose another eligible Spring date. Once STXCL approves and processes the agreement, subsequent changes require the Game Change Request (GCR) process.</div>
+<div id="error" class="error hidden" role="alert"></div><div id="ok" class="success hidden" role="status"></div>
+<div id="completedActions" class="panel hidden"><div class="actions"><button type="button" onclick="startNewForm()">Start new form</button><button type="button" class="secondary" onclick="closePortalWindow()">Close this window</button></div><p id="closeHint" class="muted hidden">Your browser may not allow a website to close a tab you opened yourself. You can close this tab manually using Ctrl+W.</p></div>
+<section id="initial">
+ <div class="panel"><h2>1. Requesting club representative</h2>
+  <div class="grid"><div><label for="name">Full name *</label><input id="name" autocomplete="name"></div>
+  <div><label for="club">Club *</label><input id="club"></div>
+  <div><label for="role">Role *</label><select id="role"><option value="">Select role</option><option>Coach</option><option>Team Manager</option><option>Club Administrator</option><option>Other</option></select></div>
+  <div><label for="email">Your email *</label><input id="email" type="email" autocomplete="email"></div></div></div>
+ <div class="panel"><h2>2. Identify the existing game</h2>
+   <div class="grid"><div><label for="game">Game number *</label><input id="game" inputmode="numeric" placeholder="Game #" oninput="invalidateLookup()"></div>
+   <div style="align-self:end"><button type="button" onclick="lookup()">Look up game</button></div></div>
+
+   <div id="gameDetails" class="details hidden"></div></div>
+ <div class="panel"><h2>3. Proposed schedule</h2><div class="grid">
+   <div><label for="date">Proposed date *</label><input id="date" type="date" oninput="resetConflict('initial')" onchange="checkConflicts('initial')"><button type="button" class="outline conflict-retry" id="initialRetryBtn" onclick="checkConflicts('initial')" disabled>Check / retry selected date</button></div>
+   <div><label for="time">Proposed time *</label><select id="time"></select></div>
+   <div><label for="complex">Proposed complex * <a href="https://docs.google.com/spreadsheets/d/1RiQkjgBRmblx-WVW-By-YwzPWDMwgdI-IaMxKzCZuyM/edit?gid=1435206595#gid=1435206595" target="_blank" rel="noopener noreferrer" style="margin-left:12px;font-weight:normal">STXCL MATRIX</a></label><select id="complex" onchange="changeComplex('')"></select></div>
+   <div><label for="field">Proposed field *</label><select id="field"></select></div>
+   <div id="otherComplexWrap" class="hidden"><label for="otherComplex">New complex name *</label><input id="otherComplex"></div>
+   <div id="otherFieldWrap" class="hidden"><label for="otherField">Field at new complex *</label><input id="otherField"></div>
+   </div><div id="initialConflict" class="conflict-box hidden" role="alert"></div><p class="muted">"Other" allows a new complex or field to be requested, subject to STXCL approval. Follow the standard protocol to submit the facility information for Commissioner approval.</p></div>
+ <div class="panel"><h2>4. Opposing club approval recipients</h2>
+  <p class="muted"><strong>Club contact resources:</strong> <a href="https://directory.thestxcl.com/" target="_blank" rel="noopener noreferrer">Contacts Directory</a> &nbsp;|&nbsp; <a href="https://docs.google.com/spreadsheets/d/1MVGxZabc4eH095eRdw7bU1ruDwMwha-1WPv-b9nc3j8/edit?gid=1188326267#gid=1188326267" target="_blank" rel="noopener noreferrer">Contact Sheet</a></p>
+  <label for="opponents">Email addresses (one or more) *</label>
+  <input id="opponents" placeholder="manager@club.com, coach@club.com">
+  <p class="muted">Separate multiple addresses with commas or semicolons. Each receives a separate approval link; the first response determines the opposing club's action.</p>
+  <p class="muted">Clubs are responsible for keeping their contacts current on the registration form and the STXCL Contacts Sheet.</p></div>
+ <div class="panel"><h2>5. Scheduling acknowledgments</h2><div id="initialCerts"></div>
+  <div class="actions"><button type="button" id="submitInitialBtn" onclick="submitInitial()" disabled>Send to opposing club</button></div>
+  <p class="muted">Your request is not forwarded to STXCL until both clubs agree.</p></div>
+</section>
+<section id="review" class="hidden">
+ <div class="panel"><h2>Opposing club / requestor review</h2><p id="reviewMeta" class="note"></p>
+  <h2>Current game (locked)</h2><div id="reviewGame" class="details"></div></div>
+ <div class="panel"><h2>Reviewing club representative</h2>
+ <div class="grid"><div><label for="reviewName">Full name *</label><input id="reviewName" autocomplete="name"></div>
+ <div><label for="reviewRole">Role *</label><select id="reviewRole"><option value="">Select role</option><option>Coach</option><option>Team Manager</option><option>Club Administrator</option><option>Other</option></select></div></div>
+ <p class="muted">Your name and role will be recorded with your response. The approving representative will be included in the league's review record.</p></div>
+<div class="panel"><h2>Proposed schedule</h2><p class="muted">Only the following four values may change in a counterproposal.</p>
+  <div class="grid"><div><label for="reviewDate">Date</label><input id="reviewDate" type="date" oninput="resetConflict('review')" onchange="checkConflicts('review')"><button type="button" class="outline conflict-retry" id="reviewRetryBtn" onclick="checkConflicts('review')" disabled>Recheck selected date</button></div>
+  <div><label for="reviewTime">Time</label><select id="reviewTime"></select></div>
+  <div><label for="reviewComplex">Complex</label><select id="reviewComplex" onchange="changeComplex('review')"></select></div>
+  <div><label for="reviewField">Field</label><select id="reviewField"></select></div>
+  <div id="reviewOtherComplexWrap" class="hidden"><label for="reviewOtherComplex">Other complex</label><input id="reviewOtherComplex"></div>
+  <div id="reviewOtherFieldWrap" class="hidden"><label for="reviewOtherField">Other field</label><input id="reviewOtherField"></div></div><div id="reviewConflict" class="conflict-box hidden" role="alert"></div></div>
+ <div class="panel"><h2>Required scheduling certifications</h2><div id="reviewCerts"></div>
+  <p class="muted">Required for approval and again for any counterproposal. All agreement is subject to STXCL review.</p>
+  <div class="actions"><button type="button" id="reviewApproveBtn" onclick="reviewAction('APPROVE')" disabled>Approve proposal</button><button type="button" class="secondary" id="reviewCounterBtn" onclick="reviewAction('COUNTER')" disabled>Send counterproposal</button><button id="reviewRejectBtn" class="danger" onclick="reviewAction('REJECT')">Reject request</button></div></div>
+</section>
+</main>
+<script src="app-core.js"></script><script src="initial-controls.js?v=1"></script><script src="initial-form.js?v=1"></script><script src="initial-conflicts.js?v=1"></script><script src="initial-actions.js?v=1"></script></body></html>
